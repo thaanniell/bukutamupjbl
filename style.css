@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Lapisan 1: Pola jejak kaki kucing lembut | Lapisan 2: Gradasi pastel creamy */
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%238b7ec8' fill-opacity='0.06' transform='rotate(-20 45 45)'%3E%3Cellipse cx='45' cy='52' rx='10' ry='8'/%3E%3Ccircle cx='33' cy='38' r='4'/%3E%3Ccircle cx='41' cy='33' r='4'/%3E%3Ccircle cx='50' cy='33' r='4'/%3E%3Ccircle cx='58' cy='38' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #fff7ed 100%);
+    color: #3b3355;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 22px 48px -14px rgba(139, 126, 200, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Header Kartu: Gradasi Soft Lilac ke Dusty Rose + Kucing Mengintip */
+.card-header {
+    position: relative;
+    background: linear-gradient(135deg, #8b7ec8 0%, #b589c8 52%, #e096b4 100%);
+    color: #ffffff;
+    padding: 28px 115px 28px 32px;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.card-header::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    bottom: -4px;
+    width: 92px;
+    height: 78px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 85'%3E%3Cpolygon points='18,40 24,10 44,28' fill='%23ffffff'/%3E%3Cpolygon points='82,40 76,10 56,28' fill='%23ffffff'/%3E%3Cpolygon points='23,35 26,17 39,28' fill='%23fbcfe8'/%3E%3Cpolygon points='77,35 74,17 61,28' fill='%23fbcfe8'/%3E%3Cellipse cx='50' cy='55' rx='36' ry='30' fill='%23ffffff'/%3E%3Ccircle cx='37' cy='50' r='4' fill='%233b3355'/%3E%3Ccircle cx='63' cy='50' r='4' fill='%233b3355'/%3E%3Ccircle cx='38.5' cy='48.5' r='1.3' fill='%23ffffff'/%3E%3Ccircle cx='64.5' cy='48.5' r='1.3' fill='%23ffffff'/%3E%3Cellipse cx='27' cy='57' rx='5' ry='3' fill='%23f9a8d4' opacity='0.8'/%3E%3Cellipse cx='73' cy='57' rx='5' ry='3' fill='%23f9a8d4' opacity='0.8'/%3E%3Cpolygon points='47,54 53,54 50,58' fill='%23f472b6'/%3E%3Cpath d='M44 60 Q47 64 50 59 Q53 64 56 60' stroke='%233b3355' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 52 L24 54 M12 59 L24 58 M88 52 L76 54 M88 59 L76 58' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+.card-header h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 4px rgba(59, 51, 85, 0.16);
+}
+
+.card-header p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 1px 2px rgba(59, 51, 85, 0.12);
+}
+
+/* Area Form (index.php) */
+.guest-form {
+    padding: 28px 32px 32px;
+}
+
+.guest-form .form-group {
+    margin-bottom: 18px;
+}
+
+.guest-form label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #5b4b7a;
+    margin-bottom: 6px;
+}
+
+.guest-form input,
+.guest-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #3b3355;
+    background-color: #fcfaff;
+    border: 1.5px solid #ebe4f7;
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.guest-form input:focus,
+.guest-form textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #b589c8;
+    box-shadow: 0 0 0 4px rgba(181, 137, 200, 0.18);
+}
+
+.guest-form textarea {
+    resize: vertical;
+    min-height: 115px;
+}
+
+/* Tombol */
+.btn-primary,
+.btn-secondary {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #8b7ec8 0%, #d982a9 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(181, 137, 200, 0.32);
+}
+
+.btn-primary::before {
+    content: "🐾 ";
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(181, 137, 200, 0.42);
+}
+
+.btn-secondary {
+    background-color: #f3eefc;
+    color: #5b4b7a;
+}
+
+.btn-secondary:hover {
+    background-color: #e9dff9;
+}
+
+/* Penyesuaian tombol di halaman proses.php */
+.card > .btn-primary,
+.card > .btn-secondary {
+    width: auto;
+    margin: 20px 32px 32px;
+}
+
+/* Badge Status di Header (proses.php) */
+.badge-success {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+/* Kotak Respons (proses.php) */
+.response-box {
+    background-color: #fdf9ff;
+    border: 1px solid #f0e8fa;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 26px 32px 0;
+}
+
+.response-item {
+    background-color: #ffffff;
+    border: 1px solid #f0e8fa;
+    border-left: 4px solid #d982a9;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(139, 126, 200, 0.06);
+}
+
+.response-item:last-child {
+    margin-bottom: 0;
+}
+
+.response-item .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8b7ec8;
+    margin-bottom: 3px;
+}
+
+.response-item .value {
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: #3b3355;
+    word-break: break-word;
+}
+
+/* Kotak Error */
+.alert-error {
+    background-color: #fff5f6;
+    border: 1px solid #fbd5dc;
+    border-left: 4px solid #e07a90;
+    color: #8f3a4e;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 26px 32px 0;
+}
+
+.alert-error ul {
+    padding-left: 18px;
+}
+
+@media (max-width: 480px) {
+    .card-header {
+        padding: 22px 20px 72px;
+    }
+
+    .card-header::after {
+        width: 76px;
+        height: 64px;
+        right: 14px;
+    }
+
+    .guest-form {
+        padding: 22px 20px;
+    }
+
+    .card-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .response-box,
+    .alert-error {
+        margin: 20px 20px 0;
+    }
+
+    .card > .btn-primary,
+    .card > .btn-secondary {
+        margin: 18px 20px 24px;
+    }
+}
